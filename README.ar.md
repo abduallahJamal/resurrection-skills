@@ -2,7 +2,7 @@
 
 **إحياء مثبت للملفات الثنائية: حوّل DLL مقفول ميت لمكتبة بديلة شغالة — نفس الـ exports، معاد بناؤها من كود مفكوك — و**اثبت** التكافؤ ضد الأصلية نفسها باختبار تفاضلي مزروع ببذرة ثابتة. كل دالة ليها شهادة: PASS على كل الحالات أو FAIL مع المثال المضاد مرفق. سكيلز لـ OpenCode وClaude Code وCodex CLI وDeepSeek Harness.**
 
-[![CI](https://github.com/abduallahJamal/resurrection-skills/actions/workflows/validate.yml/badge.svg?label=CI)](https://github.com/abduallahJamal/resurrection-skills/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/Skills-1-8250DF?style=flat-square)](#السكيلز) [![Core](https://img.shields.io/badge/Core-Python%203.9%2B%20stdlib%20only-3776AB?style=flat-square)](#التثبيت) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE) [![English Docs](https://img.shields.io/badge/English%20Docs-1E2F83?style=flat-square)](README.md)
+[![CI](https://github.com/abduallahJamal/resurrection-skills/actions/workflows/validate.yml/badge.svg?label=CI)](https://github.com/abduallahJamal/resurrection-skills/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/Skills-2-8250DF?style=flat-square)](#السكيلز) [![Core](https://img.shields.io/badge/Core-Python%203.9%2B%20stdlib%20only-3776AB?style=flat-square)](#التثبيت) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE) [![English Docs](https://img.shields.io/badge/English%20Docs-1E2F83?style=flat-square)](README.md)
 
 **[🇬🇧 English](README.md)** · **🇪🇬 العربية**
 
@@ -25,6 +25,7 @@
 | السكيلز | الدور | CLI المرفق | المحرك الحتمي |
 | :--- | :--- | :--- | :--- |
 | **[`lib-resurrect`](skills/lib-resurrect/SKILL.md)** | DLL ميتة ← بديلة مثبتة: تطابق سطح (G1) + محاسبة رفع (G2) + تكافؤ تفاضلي (G3) + شهادات (G4) | `pe_exports.py` · `diff_fuzz.py` · `resurrect.py` · `lift_with_ghidra.py` | محلل PE قياسي + مفاضل ctypes ببذرة ثابتة قابلة للإعادة |
+| **[`clean-room-clone`](skills/clean-room-clone/SKILL.md)** | تطبيق واجهات قديم ← مواصفة سلوكية + هيكل استنساخ شغال: تسجيل شاشات وعناصر وانتقالات نقر من غير قراءة الباينري (B1–B4) | `explore_ui.py` · `generate_skeleton.py` | تعداد نوافذ Win32 (من غير قراءة ملفات) + توليد هيكل حتمي |
 
 النطاق صريح: الدوال الصرفة قيماً بتاخد شهادات؛ والدوال ذات الحالة/الواجهات/الشبكة بتاخد مواصفات مكتوبة — شوف [`references/proof-rules.md`](skills/lib-resurrect/references/proof-rules.md).
 

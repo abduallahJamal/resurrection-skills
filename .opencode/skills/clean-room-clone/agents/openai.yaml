@@ -1,0 +1,6 @@
+interface:
+  display_name: "Clean-Room Clone"
+  short_description: "Record a legacy GUI app black-box (screens, controls, click transitions) and generate a spec + clone skeleton."
+  default_prompt: "استنسخ البرنامج من واجهته: explore_ui.py the app with a click script, then generate_skeleton.py into SPEC.md + clone_app.py."
+policy:
+  allow_implicit_invocation: true

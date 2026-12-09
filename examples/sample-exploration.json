@@ -1,0 +1,70 @@
+{
+  "app": { "exe": "InventoryLegacy.exe", "title": "نظام المخزون" },
+  "method": "clean-room: Win32 window texts/classes + BM_CLICK only; no binary reading",
+  "screens": [
+    {
+      "id": "screen-login",
+      "title": "تسجيل الدخول",
+      "class": "#32770",
+      "fingerprint": "a1b2c3d4e5f60718",
+      "controls": [
+        { "class": "Static", "text": "اسم المستخدم", "id": 1000, "visible": true, "enabled": true },
+        { "class": "Edit", "text": "", "id": 1001, "visible": true, "enabled": true },
+        { "class": "Static", "text": "كلمة المرور", "id": 1002, "visible": true, "enabled": true },
+        { "class": "Edit", "text": "", "id": 1003, "visible": true, "enabled": true },
+        { "class": "Button", "text": "دخول", "id": 1004, "visible": true, "enabled": true },
+        { "class": "Button", "text": "إلغاء", "id": 1005, "visible": true, "enabled": true }
+      ]
+    },
+    {
+      "id": "screen-main",
+      "title": "نظام المخزون — الرئيسية",
+      "class": "MainWin",
+      "fingerprint": "b2c3d4e5f6071829",
+      "controls": [
+        { "class": "Static", "text": "مرحباً بك في نظام المخزون", "id": 2000, "visible": true, "enabled": true },
+        { "class": "Button", "text": "إضافة صنف", "id": 2001, "visible": true, "enabled": true },
+        { "class": "Button", "text": "التقارير", "id": 2002, "visible": true, "enabled": true },
+        { "class": "Button", "text": "حذف صنف", "id": 2003, "visible": true, "enabled": true },
+        { "class": "ListBox", "text": "", "id": 2004, "visible": true, "enabled": true }
+      ]
+    },
+    {
+      "id": "screen-add-item",
+      "title": "إضافة صنف",
+      "class": "#32770",
+      "fingerprint": "c3d4e5f60718293a",
+      "controls": [
+        { "class": "Static", "text": "اسم الصنف", "id": 3000, "visible": true, "enabled": true },
+        { "class": "Edit", "text": "", "id": 3001, "visible": true, "enabled": true },
+        { "class": "Static", "text": "الكمية", "id": 3002, "visible": true, "enabled": true },
+        { "class": "Edit", "text": "", "id": 3003, "visible": true, "enabled": true },
+        { "class": "Button", "text": "حفظ", "id": 3004, "visible": true, "enabled": true },
+        { "class": "Button", "text": "إلغاء", "id": 3005, "visible": true, "enabled": true }
+      ]
+    },
+    {
+      "id": "screen-reports",
+      "title": "التقارير",
+      "class": "#32770",
+      "fingerprint": "d4e5f60718293a4b",
+      "controls": [
+        { "class": "Static", "text": "اختر التقرير", "id": 4000, "visible": true, "enabled": true },
+        { "class": "ComboBox", "text": "", "id": 4001, "visible": true, "enabled": true },
+        { "class": "Button", "text": "عرض", "id": 4002, "visible": true, "enabled": true },
+        { "class": "Button", "text": "عودة", "id": 4003, "visible": true, "enabled": true }
+      ]
+    }
+  ],
+  "transitions": [
+    { "from": "screen-login", "action": { "click_text": "دخول" }, "to": "screen-main", "result": "clicked" },
+    { "from": "screen-main", "action": { "click_text": "إضافة صنف" }, "to": "screen-add-item", "result": "clicked" },
+    { "from": "screen-main", "action": { "click_text": "حذف صنف" }, "to": "screen-main", "result": "skipped_destructive" },
+    { "from": "screen-add-item", "action": { "click_text": "حفظ" }, "to": "screen-main", "result": "clicked" },
+    { "from": "screen-add-item", "action": { "click_text": "إلغاء" }, "to": "screen-main", "result": "clicked" },
+    { "from": "screen-main", "action": { "click_text": "التقارير" }, "to": "screen-reports", "result": "clicked" },
+    { "from": "screen-reports", "action": { "click_text": "عودة" }, "to": "screen-main", "result": "clicked" }
+  ],
+  "skipped_destructive": ["حذف صنف"],
+  "errors": []
+}

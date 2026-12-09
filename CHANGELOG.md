@@ -6,7 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Roadmap
-- Clean-room GUI behavioral cloning skill (black-box screen/workflow resurrection with trace-replay diffing) as a sibling in this suite.
+- UIA-deep exploration for custom-drawn/Qt/Electron surfaces (beyond Win32 HWND enumeration).
+
+## [1.1.0] — 2026-12-09
+
+### Added
+- `clean-room-clone` skill: black-box GUI behavioral cloning — Win32 screen/control recording, safe click-transitions (destructive buttons skipped by default), bilingual SPEC.md, and a runnable Tkinter clone skeleton with wired transitions. Includes packaged-app pid fallback (image-name resolution) proven live against modern Notepad.
 
 ## [1.0.0] — 2026-12-09
 

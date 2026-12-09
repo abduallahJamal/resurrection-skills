@@ -1,0 +1,114 @@
+{
+  "app": {
+    "exe": "notepad.exe",
+    "pid": 11236,
+    "launched": true,
+    "launched_pid": 14612,
+    "resolved_via_image_name": true
+  },
+  "screens": [
+    {
+      "id": "screen-1",
+      "title": "Untitled - Notepad",
+      "class": "Notepad",
+      "fingerprint": "2cd31b5289ae4dd7",
+      "controls": [
+        {
+          "class": "Microsoft.UI.Content.DesktopChildSiteBridge",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "InputSiteWindowClass",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "Microsoft.UI.Content.DesktopChildSiteBridge",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "InputSiteWindowClass",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "InputNonClientPointerSource",
+          "text": "Non Client Input Sink Window",
+          "id": 0,
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "class": "NotepadTextBox",
+          "text": "",
+          "id": 0,
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "class": "RichEditD2DPT",
+          "text": "",
+          "id": 0,
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "class": "Microsoft.UI.Content.DesktopChildSiteBridge",
+          "text": "",
+          "id": 0,
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "class": "InputSiteWindowClass",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "Microsoft.UI.Content.DesktopChildSiteBridge",
+          "text": "",
+          "id": 0,
+          "visible": true,
+          "enabled": true
+        },
+        {
+          "class": "InputSiteWindowClass",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        },
+        {
+          "class": "Microsoft.UI.Content.DesktopChildSiteBridge",
+          "text": "",
+          "id": 0,
+          "visible": true,
+          "enabled": false
+        },
+        {
+          "class": "InputSiteWindowClass",
+          "text": "",
+          "id": 0,
+          "visible": false,
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "transitions": [],
+  "skipped_destructive": [],
+  "errors": [],
+  "method": "clean-room: Win32 window texts/classes + BM_CLICK only; no binary reading"
+}

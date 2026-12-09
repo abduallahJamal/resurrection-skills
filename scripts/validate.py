@@ -60,6 +60,10 @@ def canonical_skills():
     return sorted(p for p in SKILLS_ROOT.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
 
 
+def run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
 def load_module(name: str, path: Path):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -179,6 +183,71 @@ def check_resurrection(tmp: Path) -> None:
         check("resurrect e2e: calc_add still PASS", fn["calc_add"]["verdict"] == "PASS")
 
 
+def check_clean_room(tmp: Path) -> None:
+    import py_compile
+
+    skill = SKILLS_ROOT / "clean-room-clone"
+    mod = load_module("explore_ui", skill / "scripts" / "explore_ui.py")
+    controls = [{"class": "Button", "text": "حفظ", "id": 1},
+                {"class": "Edit", "text": "", "id": 2}]
+    fp1 = mod.fingerprint_controls(controls)
+    fp2 = mod.fingerprint_controls(list(reversed(controls)))
+    check("clean-room unit: fingerprint stable under ordering", fp1 == fp2)
+    changed = [{"class": "Button", "text": "حذف", "id": 1},
+               {"class": "Edit", "text": "", "id": 2}]
+    check("clean-room unit: fingerprint changes with content",
+          mod.fingerprint_controls(changed) != fp1)
+    check("clean-room unit: destructive detection (حذف/Delete vs حفظ)",
+          mod.is_destructive_text("حذف صنف") and mod.is_destructive_text("Delete")
+          and not mod.is_destructive_text("حفظ"))
+
+    exploration = ROOT / "examples" / "sample-exploration.json"
+    check("clean-room e2e: sample exploration present", exploration.is_file())
+    if not exploration.is_file():
+        return
+    skeleton_out = tmp / "clone_app.py"
+    spec_out = tmp / "SPEC.md"
+    proc = run([sys.executable, str(skill / "scripts" / "generate_skeleton.py"),
+                "--exploration", str(exploration),
+                "--out", str(skeleton_out), "--spec-out", str(spec_out)])
+    check("clean-room e2e: skeleton generation exit 0", proc.returncode == 0,
+          proc.stderr.strip()[:300])
+    if proc.returncode != 0:
+        return
+    try:
+        py_compile.compile(str(skeleton_out), doraise=True)
+        compiled = True
+    except py_compile.PyCompileError:
+        compiled = False
+    check("clean-room e2e: generated skeleton compiles", compiled)
+    src = skeleton_out.read_text(encoding="utf-8")
+    check("clean-room e2e: screens present in skeleton",
+          "screen-login" in src and "screen-add-item" in src and "screen-reports" in src)
+    check("clean-room e2e: transitions wired (show targets)",
+          "self.show(" in src and "screen-main" in src)
+    check("clean-room e2e: destructive button is a stub, not wired",
+          "_stub('حذف صنف')" in src or '_stub("حذف صنف")' in src)
+    spec = spec_out.read_text(encoding="utf-8")
+    check("clean-room e2e: SPEC lists screens + skipped destructive",
+          "تسجيل الدخول" in spec and "حذف صنف" in spec)
+
+    live_out = tmp / "live-exploration.json"
+    if sys.platform.startswith("win"):
+        proc = run([sys.executable, str(skill / "scripts" / "explore_ui.py"),
+                    "--exe", "notepad.exe", "--wait", "5", "--out", str(live_out)])
+        check("clean-room live e2e (win32): notepad exploration exit 0", proc.returncode == 0,
+              f"exit={proc.returncode} {proc.stderr.strip()[:200]}")
+        if proc.returncode == 0 and live_out.is_file():
+            live = json.loads(live_out.read_text(encoding="utf-8"))
+            check("clean-room live e2e (win32): >=1 screen recorded (fallback pid resolution)",
+                  len(live.get("screens", [])) >= 1, str(live.get("app")))
+    else:
+        proc = run([sys.executable, str(skill / "scripts" / "explore_ui.py"),
+                    "--exe", "notepad.exe", "--out", str(live_out)])
+        check("clean-room live e2e (non-win32): graceful SKIP exit 3", proc.returncode == 3,
+              f"exit={proc.returncode}")
+
+
 def main() -> int:
     check_readme_links()
     skills = canonical_skills()
@@ -205,6 +274,9 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp_name:
             tmp = Path(tmp_name)
             check_resurrection(tmp)
+            if (SKILLS_ROOT / "clean-room-clone").is_dir():
+                (tmp / "cleanroom").mkdir(parents=True, exist_ok=True)
+                check_clean_room(tmp / "cleanroom")
             proc = subprocess.run(
                 [sys.executable, str(SKILL_DIR / "scripts" / "lift_with_ghidra.py"),
                  "--dll", str(FIXTURES / "libcalc_orig.dll"), "--out", str(tmp / "lifted.c")],
