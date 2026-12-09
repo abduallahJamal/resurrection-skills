@@ -12,6 +12,9 @@ format-out/
 out/
 dist/
 *.so
+*.lib
+*.pdb
+*.exp
 
 # Editor / OS
 .vscode/
