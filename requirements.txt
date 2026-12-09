@@ -1,0 +1,4 @@
+# resurrection-skills core is standard-library only (Python 3.9+):
+# PE parsing (struct) + differential fuzzing (ctypes) need no packages.
+# Optional external tool (not pip): Ghidra headless for the lift step —
+# see skills/lib-resurrect/scripts/lift_with_ghidra.py (graceful SKIP without it).

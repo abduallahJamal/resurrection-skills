@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lib Resurrect"
+  short_description: "Resurrect a dead DLL into a proven replacement: PE surface parity plus differential fuzz certificates per function."
+  default_prompt: "احيي المكتبة دي: inventory its exports, lift the pure functions, build a same-named clone, and prove equivalence with resurrect.py."
+policy:
+  allow_implicit_invocation: true

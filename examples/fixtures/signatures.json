@@ -1,0 +1,10 @@
+{
+  "functions": [
+    { "name": "calc_add",    "args": ["i32", "i32"],       "ret": "i32" },
+    { "name": "calc_clamp",  "args": ["i32", "i32", "i32"], "ret": "i32" },
+    { "name": "calc_tax",    "args": ["i32", "i32"],       "ret": "i32" },
+    { "name": "calc_strlen", "args": ["cstr"],             "ret": "i32" },
+    { "name": "calc_hypot2", "args": ["f64", "f64"],       "ret": "f64" },
+    { "name": "calc_mix",    "args": ["u32"],              "ret": "u32" }
+  ]
+}

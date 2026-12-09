@@ -1,0 +1,178 @@
+{
+  "verdict": "FAIL",
+  "orig": "examples\\fixtures\\libcalc_orig.dll",
+  "clone": "examples\\fixtures\\libcalc_broken.dll",
+  "seed": 42,
+  "cases_per_function": 2000,
+  "surface": {
+    "checked": true,
+    "missing_exports": [],
+    "extra_exports": [],
+    "note": null,
+    "orig_arch": "x64",
+    "clone_arch": "x64",
+    "orig_export_count": 6,
+    "clone_export_count": 6
+  },
+  "all_pass": false,
+  "functions": {
+    "calc_add": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_clamp": {
+      "verdict": "FAIL",
+      "cases": 2000,
+      "passed": 1353,
+      "failed": 647,
+      "counterexamples": [
+        {
+          "input": [
+            -436,
+            -1164949300,
+            -822
+          ],
+          "orig": -822,
+          "clone": -823
+        },
+        {
+          "input": [
+            65536,
+            -1396662393,
+            -727
+          ],
+          "orig": -727,
+          "clone": -728
+        },
+        {
+          "input": [
+            2,
+            -2147483648,
+            -555
+          ],
+          "orig": -555,
+          "clone": -556
+        },
+        {
+          "input": [
+            1689716836,
+            1496159513,
+            0
+          ],
+          "orig": 0,
+          "clone": -1
+        },
+        {
+          "input": [
+            2,
+            -2,
+            -100
+          ],
+          "orig": -100,
+          "clone": -101
+        }
+      ],
+      "args": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_tax": {
+      "verdict": "FAIL",
+      "cases": 2000,
+      "passed": 1153,
+      "failed": 847,
+      "counterexamples": [
+        {
+          "input": [
+            -185,
+            65535
+          ],
+          "orig": -1211,
+          "clone": -1212
+        },
+        {
+          "input": [
+            65536,
+            63427579
+          ],
+          "orig": 415678982,
+          "clone": 415678981
+        },
+        {
+          "input": [
+            -1343074662,
+            -284205092
+          ],
+          "orig": 1491428106,
+          "clone": 1491428105
+        },
+        {
+          "input": [
+            2147483647,
+            -1
+          ],
+          "orig": -214747,
+          "clone": -214748
+        },
+        {
+          "input": [
+            1906514756,
+            -1843756584
+          ],
+          "orig": -1904980286,
+          "clone": -1904980287
+        }
+      ],
+      "args": [
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_strlen": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "cstr"
+      ],
+      "ret": "i32"
+    },
+    "calc_hypot2": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "f64",
+        "f64"
+      ],
+      "ret": "f64"
+    },
+    "calc_mix": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "u32"
+      ],
+      "ret": "u32"
+    }
+  }
+}

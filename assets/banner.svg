@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="resurrection-skills — dead libraries in, proven replacements out">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12081F"/>
+      <stop offset="1" stop-color="#3B0764"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <rect x="0" y="318" width="1200" height="6" fill="url(#accent)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="70" y="128" font-size="30" fill="#C4B5FD" letter-spacing="3">PROOF-CARRYING RESURRECTION</text>
+    <text x="68" y="205" font-size="64" font-weight="700" fill="#FFFFFF">resurrection-skills</text>
+    <text x="70" y="262" font-size="27" fill="#CBD5E1">Dead DLL in — working replacement + equivalence certificate out.</text>
+    <text x="70" y="300" font-size="24" fill="#A7F3D0">إحياء المكتبات الميتة بشهادات إثبات</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#E2E8F0">
+    <rect x="850" y="88" width="280" height="40" rx="20" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+    <text x="990" y="114" text-anchor="middle">OpenCode · Claude Code</text>
+    <rect x="850" y="140" width="280" height="40" rx="20" fill="none" stroke="#34D399" stroke-width="1.5"/>
+    <text x="990" y="166" text-anchor="middle">Codex CLI · DeepSeek</text>
+    <rect x="850" y="192" width="280" height="40" rx="20" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="990" y="218" text-anchor="middle">Arabic RTL · English LTR</text>
+  </g>
+</svg>

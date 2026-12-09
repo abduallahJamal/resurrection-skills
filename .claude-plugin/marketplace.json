@@ -1,0 +1,18 @@
+{
+  "name": "resurrection-skills",
+  "owner": {
+    "name": "Abduallah Jamal"
+  },
+  "metadata": {
+    "description": "Resurrect dead libraries with differential-proof certificates.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "resurrection-skills",
+      "source": "./",
+      "description": "Dead DLL in, working replacement plus equivalence certificate out.",
+      "version": "1.0.0"
+    }
+  ]
+}

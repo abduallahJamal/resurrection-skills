@@ -1,0 +1,91 @@
+{
+  "verdict": "PASS",
+  "orig": "examples\\fixtures\\libcalc_orig.dll",
+  "clone": "examples\\fixtures\\libcalc_clone.dll",
+  "seed": 42,
+  "cases_per_function": 2000,
+  "surface": {
+    "checked": true,
+    "missing_exports": [],
+    "extra_exports": [],
+    "note": null,
+    "orig_arch": "x64",
+    "clone_arch": "x64",
+    "orig_export_count": 6,
+    "clone_export_count": 6
+  },
+  "all_pass": true,
+  "functions": {
+    "calc_add": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_clamp": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_tax": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "i32",
+        "i32"
+      ],
+      "ret": "i32"
+    },
+    "calc_strlen": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "cstr"
+      ],
+      "ret": "i32"
+    },
+    "calc_hypot2": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "f64",
+        "f64"
+      ],
+      "ret": "f64"
+    },
+    "calc_mix": {
+      "verdict": "PASS",
+      "cases": 2000,
+      "passed": 2000,
+      "failed": 0,
+      "counterexamples": [],
+      "args": [
+        "u32"
+      ],
+      "ret": "u32"
+    }
+  }
+}

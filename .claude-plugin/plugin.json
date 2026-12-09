@@ -1,0 +1,10 @@
+{
+  "name": "resurrection-skills",
+  "version": "1.0.0",
+  "description": "Proof-carrying binary resurrection: PE surface inventory, Ghidra-assisted lifting, and differential-fuzz equivalence certificates for replaced libraries.",
+  "author": {
+    "name": "Abduallah Jamal"
+  },
+  "skills": ["./skills/lib-resurrect"],
+  "license": "MIT"
+}
